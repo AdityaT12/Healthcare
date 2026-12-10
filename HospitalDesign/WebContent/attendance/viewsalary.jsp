@@ -51,8 +51,7 @@
 
 			String totalpre = null;
 			Class.forName("com.mysql.jdbc.Driver");
-			Connection con = DriverManager.getConnection(
-					"jdbc:mysql://localhost:3306/hmt", "root", "root");
+			Connection con = DriverManager.getConnection(com.conn.DbConfig.url(), com.conn.DbConfig.user(), com.conn.DbConfig.password());
 			Statement st = con.createStatement();
 			String sql = "select sum(attendance_date) from attendance where emp_id= '"
 					+ id

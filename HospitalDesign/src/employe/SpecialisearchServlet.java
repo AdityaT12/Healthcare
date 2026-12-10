@@ -71,7 +71,7 @@ public class SpecialisearchServlet extends HttpServlet {
 				
 				Class.forName("com.mysql.jdbc.Driver");
 
-				java.sql.Connection cn =  DriverManager.getConnection("jdbc:mysql://localhost:3306/hmt", "root", "root");
+				java.sql.Connection cn =  DriverManager.getConnection(com.conn.DbConfig.url(), com.conn.DbConfig.user(), com.conn.DbConfig.password());
 						
 				s1=Integer.parseInt( rs.getString("emp_id"));
 				

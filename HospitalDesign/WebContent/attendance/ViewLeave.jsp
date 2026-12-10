@@ -65,8 +65,7 @@
 		String sql = "select * from employee_leave where  month='" + month1
 				+ "' and year='" + year1 + "'   ";
 		Class.forName("com.mysql.jdbc.Driver");
-		Connection con = DriverManager.getConnection(
-				"jdbc:mysql://localhost:3306/hmt", "root", "root");
+		Connection con = DriverManager.getConnection(com.conn.DbConfig.url(), com.conn.DbConfig.user(), com.conn.DbConfig.password());
 		Statement st = con.createStatement();
 		ResultSet rs = st.executeQuery(sql);
 	%>

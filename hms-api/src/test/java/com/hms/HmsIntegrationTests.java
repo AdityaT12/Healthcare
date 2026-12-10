@@ -135,7 +135,7 @@ class HmsIntegrationTests {
     void incompatibleBloodIsBlocked() throws Exception {
         // Patient 1 is B+. Find an A+ red-cell unit id and try to issue it.
         Long unit = jdbc.queryForObject(
-            "select id from blood_unit where blood_group = 'A_POS' and component = 'RED_CELLS' and status = 'AVAILABLE' fetch first 1 rows only",
+            "select id from blood_unit where blood_group = 'A_POS' and component = 'RED_CELLS' and status = 'AVAILABLE' order by id limit 1",
             Long.class);
         mvc.perform(post("/api/v1/blood-bank/units/" + unit + "/issue").header("Authorization", token("nurse"))
                 .contentType(MediaType.APPLICATION_JSON).content("{\"patientId\":1,\"verifiedBy\":\"lab@hms.local\"}"))

@@ -11,9 +11,7 @@ public class MyCon {
 	static {
 		try {
 			Class.forName("com.mysql.jdbc.Driver");
-			con = DriverManager
-					.getConnection("jdbc:mysql://localhost:3306/hmt",
-							"root", "root");
+			con = DriverManager.getConnection(com.conn.DbConfig.url(), com.conn.DbConfig.user(), com.conn.DbConfig.password());
 		} catch (ClassNotFoundException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -29,9 +27,7 @@ public class MyCon {
 
 			try {
 				Class.forName("com.mysql.jdbc.Driver");
-				con = DriverManager.getConnection(
-						"jdbc:mysql://localhost:3306/hmt", "root",
-						"root");
+				con = DriverManager.getConnection(com.conn.DbConfig.url(), com.conn.DbConfig.user(), com.conn.DbConfig.password());
 			} catch (ClassNotFoundException e) {
 				// TODO Auto-generated catch block
 				e.printStackTrace();

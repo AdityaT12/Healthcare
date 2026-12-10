@@ -17,8 +17,7 @@ public class dbcon {
 	private dbcon() {
 		try {
 			Class.forName("com.mysql.jdbc.Driver");
-			con = DriverManager.getConnection(
-					"jdbc:mysql://localhost:3306/hmt", "root", "root");
+			con = DriverManager.getConnection(com.conn.DbConfig.url(), com.conn.DbConfig.user(), com.conn.DbConfig.password());
 			st = con.createStatement();
 
 		} catch (Exception e) {
@@ -68,8 +67,7 @@ public class dbcon {
 		PreparedStatement ps = null;
 		try {
 			Class.forName("com.mysql.jdbc.Driver");
-			con = DriverManager.getConnection(
-					"jdbc:mysql://localhost:3306/hmt", "root", "root");
+			con = DriverManager.getConnection(com.conn.DbConfig.url(), com.conn.DbConfig.user(), com.conn.DbConfig.password());
 
 		} catch (Exception e) {
 			// TODO: handle exception

@@ -1,0 +1,71 @@
+spring:
+  application:
+    name: hms-api
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${HMS_DB_URL:jdbc:h2:mem:hms;DB_CLOSE_DELAY=-1;MODE=MySQL;DATABASE_TO_LOWER=TRUE}
+    username: ${HMS_DB_USER:sa}
+    password: ${HMS_DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate          # Flyway owns the schema
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    locations: classpath:db/migration/{vendor}   # h2 for dev/tests, mysql for production
+  jackson:
+    default-property-inclusion: non_null
+
+server:
+  shutdown: graceful
+  error:
+    include-stacktrace: never
+  compression:
+    enabled: true
+
+hms:
+  jwt:
+    # Short tokens act as automatic logoff for a stateless API. Set HMS_JWT_SECRET (32+ chars) in real use.
+    secret: ${HMS_JWT_SECRET:local-dev-only-hms-secret-change-me-0123456789}
+    issuer: hms-api
+    ttl: ${HMS_TOKEN_TTL:15m}
+  # AES-256 key for PHI field encryption (base64, 32 bytes). The default is for local demos ONLY.
+  encryption-key: ${HMS_ENCRYPTION_KEY:ZGV2LW9ubHktZGVtby1rZXktY2hhbmdlLW1lLTMyYiE=}
+  rate-limit:
+    enabled: true
+    requests-per-window: ${HMS_RATE_LIMIT:300}
+    window: 1m
+  seed:
+    enabled: ${HMS_SEED_DATA:true}
+    admin-password: ${HMS_ADMIN_PASSWORD:Demo@12345}
+  billing:
+    tax-rate: ${HMS_TAX_RATE:0.05}
+    currency: ${HMS_CURRENCY:INR}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+logging:
+  structured:
+    format:
+      console: ${HMS_LOG_FORMAT:}   # set to "ecs" for JSON logs (Elastic Common Schema)
+    ecs:
+      service:
+        name: hms-api
+        version: 1.0.0
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    persist-authorization: true
+    tags-sorter: alpha

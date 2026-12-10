@@ -59,7 +59,7 @@
 	
 		
 		Class.forName("com.mysql.jdbc.Driver");
-		Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/hmt", "root", "root");
+		Connection con = DriverManager.getConnection(com.conn.DbConfig.url(), com.conn.DbConfig.user(), com.conn.DbConfig.password());
 		Statement st = con.createStatement();
 		String sql = ("select emp_id,emp_name from attendance where attendance_date= '"+dat+"' ");
 		ResultSet rs = st.executeQuery(sql);

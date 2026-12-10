@@ -1,0 +1,13 @@
+# Build output
+hms-api/target/
+*.class
+
+# IDE and local files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Secrets: never commit
+.env
+*.env
